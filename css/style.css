@@ -1,0 +1,1307 @@
+
+/* =================================
+   NEXORA - IDENTIDADE VISUAL
+================================= */
+
+/* 1. Variáveis de cores */
+:root {
+    --cor-fundo: #0B1020;
+    --cor-superficie: #141D31;
+    --cor-superficie-elevada: #1A2640;
+    --cor-borda: #2D3B59;
+    --cor-destaque: #42C8FF;
+    --cor-violeta: #A78BFA;
+    --cor-sucesso: #34D399;
+    --cor-texto: #F4F7FF;
+    --cor-texto-secundario: #B5C0D6;
+    --gradiente-destaque: linear-gradient(105deg, #42C8FF, #9270F5);
+    --sombra-superficie: 0 18px 48px rgba(2, 8, 23, 0.28);
+}
+
+/* 2. Configurações gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 3. Corpo da aplicação */
+body {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+        "Segoe UI", sans-serif;
+    background:
+        radial-gradient(ellipse at 12% 0%, rgba(66, 200, 255, 0.08), transparent 34rem),
+        radial-gradient(ellipse at 88% 4%, rgba(167, 139, 250, 0.09), transparent 32rem),
+        var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+}
+
+
+/* =================================
+   CABEÇALHO E NAVEGAÇÃO
+================================= */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 24px 6%;
+
+    background-color: rgba(20, 29, 49, 0.92);
+    border-bottom: 1px solid var(--cor-borda);
+    box-shadow: 0 8px 28px rgba(2, 8, 23, 0.18);
+}
+
+/* Marca NEXORA */
+header > a {
+    color: var(--cor-texto);
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+/* Lista de navegação */
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+/* Link da navegação */
+nav a {
+    color: var(--cor-destaque);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+
+    padding: 10px 16px;
+    border-radius: 8px;
+
+    transition: background-color 0.3s ease;
+}
+
+/* Efeito ao passar o mouse */
+nav a:hover {
+    background-color: #374151;
+}
+
+
+/* =================================
+   CONTEÚDO PRINCIPAL
+================================= */
+
+main {
+    width: 88%;
+    max-width: 1200px;
+    margin: 60px auto;
+}
+
+/* Título e apresentação */
+main section h1 {
+    font-size: clamp(30px, 4vw, 40px);
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+}
+
+main section p {
+    color: var(--cor-texto-secundario);
+    font-size: 16px;
+    max-width: 600px;
+    margin-bottom: 28px;
+}
+
+/* Botão Novo objetivo */
+main section button {
+    background: #111827;
+    color: var(--cor-texto-secundario);
+
+    border: 1px solid #64748B;
+    border-radius: 8px;
+
+    padding: 13px 22px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease,
+                filter 0.2s ease,
+                box-shadow 0.2s ease,
+                transform 0.2s ease;
+}
+
+/* Efeito ao passar o mouse */
+main section button:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 8px 24px rgba(66, 200, 255, 0.18);
+    transform: translateY(-1px);
+}
+
+/* Destaque ao navegar pelo teclado */
+main section button:focus-visible {
+    outline: 3px solid var(--cor-violeta);
+    outline-offset: 3px;
+}
+
+#btn-novo-objetivo,
+#btn-salvar-objetivo,
+#btn-definir-proxima-acao,
+#btn-salvar-proxima-acao,
+#btn-adicionar-etapa,
+#btn-salvar-etapa,
+.welcome-panel__actions button[type="submit"],
+.journey-history__form button[type="submit"] {
+    background: var(--gradiente-destaque);
+    color: #08111F;
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+main section button:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+main section button:disabled,
+main section button:disabled:hover {
+    background: #1A2640;
+    color: var(--cor-texto-secundario);
+    border-color: #64748B;
+    cursor: not-allowed;
+    filter: none;
+    box-shadow: none;
+    transform: none;
+}
+
+.objective-feedback {
+    max-width: 600px;
+    margin: 16px 0 0;
+    padding: 12px 16px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-size: 14px;
+}
+
+.objective-feedback--success {
+    color: var(--cor-sucesso);
+    border-color: var(--cor-sucesso);
+}
+
+.objective-feedback--error {
+    color: #FCA5A5;
+    border-color: #FCA5A5;
+}
+
+.welcome-panel {
+    max-width: 760px;
+    margin: 0 0 32px;
+    padding: 22px 24px;
+    background:
+        linear-gradient(135deg, rgba(66, 200, 255, 0.08), rgba(167, 139, 250, 0.09)),
+        var(--cor-superficie);
+    border: 1px solid rgba(167, 139, 250, 0.26);
+    border-radius: 14px;
+    box-shadow: var(--sombra-superficie);
+}
+
+.welcome-panel__greeting {
+    margin-bottom: 4px;
+    color: var(--cor-texto);
+    font-size: clamp(20px, 2.5vw, 25px);
+    letter-spacing: -0.3px;
+    overflow-wrap: anywhere;
+}
+
+.welcome-panel__message {
+    max-width: 600px;
+    margin: 0 0 14px;
+    color: var(--cor-texto-secundario);
+    font-size: 14px;
+}
+
+.welcome-panel #btn-personalizar-saudacao {
+    padding: 9px 14px;
+    background: rgba(167, 139, 250, 0.1);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-violeta);
+    font-size: 14px;
+}
+
+.welcome-panel #btn-personalizar-saudacao:hover {
+    background: rgba(167, 139, 250, 0.18);
+    box-shadow: none;
+}
+
+.welcome-panel__form {
+    display: grid;
+    gap: 10px;
+    max-width: 560px;
+    margin-top: 16px;
+    padding-top: 18px;
+    border-top: 1px solid var(--cor-borda);
+}
+
+.welcome-panel__form h3 {
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.welcome-panel__form label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.welcome-panel__form input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 13px;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    border: 1px solid #64748B;
+    border-radius: 8px;
+    font: inherit;
+}
+
+main input::placeholder,
+main textarea::placeholder {
+    color: var(--cor-texto-secundario);
+    opacity: 1;
+}
+
+.welcome-panel__form input:focus-visible {
+    outline: 3px solid var(--cor-destaque);
+    outline-offset: 2px;
+}
+
+.welcome-panel__privacy {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 13px;
+}
+
+.welcome-panel__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 4px;
+}
+
+.welcome-panel__actions button {
+    padding: 9px 14px;
+    font-size: 14px;
+}
+
+.welcome-panel__actions button[type="button"] {
+    background: transparent;
+    color: var(--cor-texto-secundario);
+    border-color: #64748B;
+}
+
+.welcome-panel__actions button[type="button"]:hover {
+    background: rgba(181, 192, 214, 0.08);
+    box-shadow: none;
+}
+
+.welcome-panel__actions #btn-apagar-nome {
+    color: #FCA5A5;
+}
+
+.welcome-panel__feedback {
+    margin: 12px 0 0;
+    color: var(--cor-texto-secundario);
+    font-size: 14px;
+}
+
+.welcome-panel__feedback--error {
+    color: #FCA5A5;
+}
+
+.welcome-panel__feedback--success {
+    color: var(--cor-sucesso);
+}
+
+
+/* =================================
+   RESPONSIVIDADE
+================================= */
+
+@media (max-width: 1100px), (hover: none) and (pointer: coarse) {
+
+    header > a,
+    nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    main button {
+        min-height: 44px;
+    }
+
+    main input,
+    main select {
+        min-height: 44px;
+    }
+
+    .objective-card__link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 18px 5%;
+    }
+
+    header > a {
+        font-size: 20px;
+    }
+
+    nav a {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+
+    main {
+        width: 90%;
+        margin: 40px auto;
+    }
+
+    main section h1 {
+        font-size: 30px;
+    }
+
+    main section p {
+        font-size: 15px;
+    }
+
+    main section button {
+        width: 100%;
+        padding: 14px;
+    }
+
+    .welcome-panel {
+        padding: 20px 18px;
+    }
+
+    .welcome-panel__actions {
+        display: grid;
+    }
+
+    .welcome-panel__actions button {
+        width: 100%;
+    }
+}
+
+/* =================================
+   VISÃO GERAL - ESTADO VAZIO
+================================= */
+
+.overview-empty-state {
+    margin-top: 48px;
+    padding: 40px 24px;
+
+    background-color: var(--cor-superficie);
+
+    border: 1px dashed #475569;
+    border-radius: 14px;
+
+    text-align: center;
+}
+
+.overview-empty-state h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.overview-empty-state p {
+    color: var(--cor-texto-secundario);
+    font-size: 15px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* =================================
+   FORMULÁRIO DE OBJETIVO
+================================= */
+
+.objective-form-section {
+    margin-top: 32px;
+    padding: 32px;
+
+    background-color: var(--cor-superficie);
+
+    border: 1px solid #374151;
+    border-radius: 14px;
+}
+
+.objective-form-section h2 {
+    font-size: 22px;
+    margin-bottom: 24px;
+}
+
+.objective-form-section form {
+    display: grid;
+    gap: 20px;
+    max-width: 640px;
+}
+
+.objective-form-section form > div {
+    display: grid;
+    gap: 8px;
+}
+
+.objective-form-section label {
+    color: var(--cor-texto);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.objective-form-section input,
+.objective-form-section textarea {
+    width: 100%;
+    padding: 12px 14px;
+
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+
+    border: 1px solid #64748B;
+    border-radius: 8px;
+
+    font: inherit;
+}
+
+.objective-form-section textarea {
+    resize: vertical;
+}
+
+.objective-form-section input:focus-visible,
+.objective-form-section textarea:focus-visible {
+    outline: 3px solid var(--cor-destaque);
+    outline-offset: 2px;
+}
+
+.objective-form-section button {
+    justify-self: start;
+    padding: 12px 20px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.objective-form-section button[type="submit"] {
+    background: var(--gradiente-destaque);
+    color: #0F172A;
+}
+
+.objective-form-section button[type="submit"]:hover {
+    background: var(--gradiente-destaque);
+}
+
+.objective-form-section button[type="button"] {
+    background: #111827;
+    color: var(--cor-texto-secundario);
+    border-color: #64748B;
+}
+
+.objective-form-section button[type="button"]:hover {
+    background: #374151;
+    color: var(--cor-texto);
+}
+
+.objective-form-section button:focus-visible {
+    outline: 3px solid var(--cor-sucesso);
+    outline-offset: 3px;
+}
+
+
+/* =================================
+   VISÃO GERAL - CATEGORIAS
+================================= */
+
+.objective-group {
+    margin-top: 48px;
+}
+
+.objective-group h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+/* Identificação visual das categorias */
+
+.objective-group--active h2 {
+    color: var(--cor-sucesso);
+}
+
+.objective-group--paused h2 {
+    color: #FBBF24;
+}
+
+.objective-group--completed h2 {
+    color: var(--cor-destaque);
+}
+
+
+/* =================================
+   VISÃO GERAL - LISTA DE OBJETIVOS
+================================= */
+
+.objective-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+    gap: 20px;
+
+    list-style: none;
+}
+
+.objective-list__item {
+    min-width: 0;
+}
+
+
+/* =================================
+   VISÃO GERAL - CARTÃO DE OBJETIVO
+================================= */
+
+.objective-card {
+    height: 100%;
+
+    padding: 24px;
+
+    background:
+        linear-gradient(150deg, rgba(66, 200, 255, 0.035), transparent 55%),
+        var(--cor-superficie);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 14px;
+    box-shadow: var(--sombra-superficie);
+
+    transition:
+        border-color 0.3s ease,
+        transform 0.2s ease;
+}
+
+/* Título do objetivo */
+
+.objective-card__title {
+    color: var(--cor-texto);
+    font-size: 19px;
+    font-weight: 700;
+
+    margin-bottom: 18px;
+
+    overflow-wrap: anywhere;
+}
+
+/* Estado do objetivo */
+
+.objective-card__status {
+    color: var(--cor-texto-secundario);
+    font-size: 14px;
+
+    margin-bottom: 12px;
+}
+
+.objective-card__status span {
+    color: var(--cor-texto);
+    font-weight: 600;
+}
+
+/* Etapa atual e próxima ação */
+
+.objective-card__stage,
+.objective-card__next-action {
+    color: var(--cor-texto-secundario);
+    font-size: 14px;
+
+    margin-bottom: 10px;
+
+    overflow-wrap: anywhere;
+}
+
+.objective-card__stage span,
+.objective-card__next-action span {
+    color: var(--cor-texto);
+}
+
+
+/* =================================
+   VISÃO GERAL - LINK DO CARTÃO
+================================= */
+
+.objective-card__link {
+    display: inline-block;
+
+    margin-top: 14px;
+
+    color: var(--cor-destaque);
+
+    font-size: 14px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+.objective-card__link:hover {
+    color: #7DD3FC;
+    text-decoration: underline;
+}
+
+.objective-card__link:focus-visible {
+    outline: 2px solid var(--cor-sucesso);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+/* =================================
+   VISÃO GERAL - AÇÕES DO OBJETIVO
+================================= */
+
+.objective-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-top: 20px;
+    padding-top: 16px;
+
+    border-top: 1px solid #374151;
+}
+
+.objective-card__actions button {
+    flex: 1 1 auto;
+
+    padding: 8px 12px;
+
+    background: #111827;
+    color: var(--cor-texto-secundario);
+
+    border: 1px solid #64748B;
+    border-radius: 7px;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.objective-card__actions button:hover {
+    background: #374151;
+    border-color: var(--cor-destaque);
+    color: var(--cor-texto);
+}
+
+.objective-card__actions [data-objective-action="complete"] {
+    color: var(--cor-sucesso);
+}
+
+.objective-card__actions [data-objective-action="delete"] {
+    color: #FCA5A5;
+}
+
+.objective-card__actions button:focus-visible {
+    outline: 3px solid var(--cor-sucesso);
+    outline-offset: 2px;
+}
+
+/* =================================
+   DETALHE DA JORNADA E ETAPAS
+================================= */
+
+.journey-detail__header {
+    padding-bottom: 28px;
+    border-bottom: 1px solid #374151;
+}
+
+.journey-detail__header > button {
+    margin-bottom: 24px;
+}
+
+.journey-detail__header h1 {
+    overflow-wrap: anywhere;
+}
+
+.journey-detail__status,
+.journey-stages__current {
+    color: var(--cor-texto-secundario);
+    margin: 0 0 16px;
+}
+
+.journey-detail__status span,
+.journey-stages__current span {
+    color: var(--cor-texto);
+    font-weight: 600;
+}
+
+.journey-next-action {
+    margin-top: 28px;
+    padding: 24px;
+    background-color: var(--cor-superficie);
+    border: 1px solid #374151;
+    border-radius: 12px;
+}
+
+.journey-next-action h2 {
+    margin-bottom: 12px;
+    font-size: 22px;
+}
+
+.journey-next-action p {
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.journey-next-action__text {
+    color: var(--cor-texto);
+    font-weight: 600;
+}
+
+.journey-next-action__stage {
+    color: var(--cor-texto-secundario);
+    font-size: 14px;
+}
+
+.journey-next-action__controls,
+.journey-next-action-form__controls,
+.journey-stage-delete-resolution__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.journey-next-action__controls #btn-remover-proxima-acao {
+    color: #FCA5A5;
+}
+
+.journey-next-action-form,
+.journey-stage-delete-resolution {
+    margin-top: 20px;
+    padding: 24px;
+    background-color: var(--cor-superficie);
+    border: 1px solid #475569;
+    border-radius: 12px;
+}
+
+.journey-next-action-form h3,
+.journey-stage-delete-resolution h3 {
+    margin-bottom: 14px;
+    font-size: 18px;
+}
+
+.journey-next-action-form form,
+.journey-stage-delete-resolution {
+    display: grid;
+    gap: 12px;
+    max-width: 720px;
+}
+
+.journey-next-action-form label,
+.journey-stage-delete-resolution label {
+    color: var(--cor-texto);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.journey-next-action-form input,
+.journey-next-action-form select,
+.journey-stage-delete-resolution select {
+    width: 100%;
+    padding: 12px 14px;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    border: 1px solid #64748B;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.journey-next-action-form input:focus-visible,
+.journey-next-action-form select:focus-visible,
+.journey-stage-delete-resolution select:focus-visible {
+    outline: 3px solid var(--cor-destaque);
+    outline-offset: 2px;
+}
+
+.journey-stage-delete-resolution p {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+}
+
+.journey-stage-delete-resolution [data-delete-resolution="remove-action"] {
+    color: #FCA5A5;
+}
+
+.journey-next-action button:focus-visible,
+.journey-stage-delete-resolution button:focus-visible {
+    outline: 3px solid var(--cor-sucesso);
+    outline-offset: 3px;
+}
+
+.journey-stages {
+    margin-top: 32px;
+}
+
+.journey-stages h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.journey-feedback {
+    max-width: 720px;
+    margin: 16px 0;
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.journey-feedback--success {
+    color: var(--cor-sucesso);
+    border-color: var(--cor-sucesso);
+}
+
+.journey-feedback--error {
+    color: #FCA5A5;
+    border-color: #FCA5A5;
+}
+
+.journey-stage-form {
+    margin-top: 20px;
+    padding: 24px;
+    background-color: var(--cor-superficie);
+    border: 1px solid #374151;
+    border-radius: 12px;
+}
+
+.journey-stage-form h3 {
+    margin-bottom: 16px;
+    font-size: 18px;
+}
+
+.journey-stage-form form {
+    display: grid;
+    gap: 12px;
+    max-width: 640px;
+}
+
+.journey-stage-form label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.journey-stage-form input {
+    width: 100%;
+    padding: 12px 14px;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    border: 1px solid #64748B;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.journey-stage-form input:focus-visible {
+    outline: 3px solid var(--cor-destaque);
+    outline-offset: 2px;
+}
+
+.journey-stage-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.journey-stage-form__actions button:last-child {
+    background: #111827;
+    color: var(--cor-texto-secundario);
+    border: 1px solid #64748B;
+}
+
+.journey-stage-form__actions button:last-child:hover {
+    background: #374151;
+    color: var(--cor-texto);
+}
+
+.journey-stages__empty {
+    margin: 24px 0 0;
+    padding: 24px;
+    background-color: var(--cor-superficie);
+    border: 1px dashed #475569;
+    border-radius: 12px;
+}
+
+.journey-stage-list {
+    display: grid;
+    gap: 16px;
+    margin-top: 24px;
+    list-style: none;
+}
+
+.journey-stage-list__item {
+    min-width: 0;
+}
+
+.journey-stage {
+    padding: 20px 24px;
+    background-color: var(--cor-superficie);
+    border: 1px solid #374151;
+    border-radius: 12px;
+}
+
+.journey-stage__title {
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+    font-size: 18px;
+}
+
+.journey-stage__status {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 14px;
+}
+
+.journey-stage__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #374151;
+}
+
+.journey-detail .journey-stage__actions button {
+    width: auto;
+    flex: 1 1 auto;
+    padding: 8px 12px;
+    background: #111827;
+    color: var(--cor-texto-secundario);
+    border: 1px solid #64748B;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.journey-detail .journey-stage__actions button:hover {
+    background: #374151;
+    border-color: var(--cor-destaque);
+    color: var(--cor-texto);
+}
+
+.journey-detail .journey-stage__actions button:focus-visible {
+    outline: 3px solid var(--cor-sucesso);
+    outline-offset: 2px;
+}
+
+.journey-detail .journey-stage__actions [data-stage-action="complete"] {
+    color: var(--cor-sucesso);
+}
+
+.journey-detail .journey-stage__actions [data-stage-action="delete"] {
+    color: #FCA5A5;
+}
+
+.objective-card__actions button:disabled,
+.objective-card__actions button:disabled:hover,
+.journey-detail .journey-stage__actions button:disabled,
+.journey-detail .journey-stage__actions button:disabled:hover,
+.journey-stage-delete-resolution button:disabled,
+.journey-stage-delete-resolution button:disabled:hover {
+    background: #1A2640;
+    color: var(--cor-texto-secundario);
+    border-color: #64748B;
+    cursor: not-allowed;
+    filter: none;
+    box-shadow: none;
+    transform: none;
+}
+
+.journey-history {
+    margin-top: 32px;
+}
+
+.journey-history h2 {
+    margin-bottom: 18px;
+    font-size: 24px;
+}
+
+.journey-history__form {
+    display: grid;
+    gap: 12px;
+    max-width: 720px;
+    margin-bottom: 24px;
+    padding: 24px;
+    background-color: var(--cor-superficie);
+    border: 1px solid #374151;
+    border-radius: 12px;
+}
+
+.journey-history__form label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.journey-history__form p {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 14px;
+}
+
+.journey-history__form textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px 14px;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    border: 1px solid #64748B;
+    border-radius: 8px;
+    font: inherit;
+    resize: vertical;
+}
+
+.journey-history__form textarea:focus-visible {
+    outline: 3px solid var(--cor-destaque);
+    outline-offset: 2px;
+}
+
+.journey-history__form textarea[aria-invalid="true"] {
+    border-color: #FCA5A5;
+}
+
+.journey-history__form button {
+    justify-self: start;
+}
+
+.journey-history__empty {
+    margin: 0;
+    padding: 20px 24px;
+    color: var(--cor-texto-secundario);
+    background-color: var(--cor-superficie);
+    border: 1px dashed #475569;
+    border-radius: 12px;
+}
+
+.journey-history__list {
+    display: grid;
+    gap: 12px;
+    list-style: none;
+}
+
+.journey-history__item {
+    min-width: 0;
+}
+
+.journey-history__entry {
+    display: grid;
+    grid-template-columns: minmax(140px, 190px) minmax(0, 1fr);
+    gap: 4px 16px;
+    padding: 18px 20px;
+    background-color: var(--cor-superficie);
+    border: 1px solid #374151;
+    border-left: 4px solid var(--cor-sucesso);
+    border-radius: 10px;
+}
+
+.journey-history__entry--note {
+    border-left-color: var(--cor-destaque);
+}
+
+.journey-history__type {
+    grid-row: span 2;
+    color: var(--cor-sucesso);
+    font-weight: 700;
+}
+
+.journey-history__entry--note .journey-history__type {
+    color: var(--cor-destaque);
+}
+
+.journey-history__date {
+    color: var(--cor-texto-secundario);
+    font-size: 13px;
+}
+
+.journey-history__text {
+    margin: 0;
+    color: var(--cor-texto);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+
+/* =================================
+   VISÃO GERAL - INTERAÇÃO DOS CARTÕES
+================================= */
+
+@media (hover: hover) {
+    .objective-card:hover {
+        border-color: var(--cor-destaque);
+        box-shadow:
+            0 20px 46px rgba(2, 8, 23, 0.36),
+            0 0 24px rgba(66, 200, 255, 0.06);
+        transform: translateY(-2px);
+    }
+}
+
+
+/* =================================
+   ACESSIBILIDADE - ELEMENTOS OCULTOS
+================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =================================
+   RESPONSIVIDADE - COMPONENTES
+================================= */
+
+@media (max-width: 600px) {
+
+    .objective-form-section {
+        padding: 24px 20px;
+    }
+
+    .objective-form-section button {
+        width: 100%;
+    }
+
+    .overview-empty-state {
+        margin-top: 32px;
+        padding: 30px 20px;
+    }
+
+    .overview-empty-state h2 {
+        font-size: 20px;
+    }
+
+    .objective-group {
+        margin-top: 36px;
+    }
+
+    .objective-group h2 {
+        font-size: 20px;
+        margin-bottom: 16px;
+    }
+
+    .objective-list {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .objective-card {
+        padding: 20px;
+    }
+
+    .objective-card__title {
+        font-size: 18px;
+    }
+
+    .objective-card__actions button {
+        width: auto;
+        flex-basis: 110px;
+    }
+
+    .journey-stages h2 {
+        font-size: 21px;
+    }
+
+    .journey-stage-form {
+        padding: 20px;
+    }
+
+    .journey-stage-form__actions {
+        display: grid;
+    }
+
+    .journey-next-action,
+    .journey-next-action-form,
+    .journey-stage-delete-resolution {
+        padding: 20px;
+    }
+
+    .journey-next-action__controls,
+    .journey-next-action-form__controls,
+    .journey-stage-delete-resolution__controls {
+        display: grid;
+    }
+
+    .journey-history__form {
+        padding: 20px;
+    }
+
+    .journey-history__form button {
+        width: 100%;
+    }
+
+    .journey-history__entry {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+        padding: 16px;
+    }
+
+    .journey-history__type {
+        grid-row: auto;
+    }
+
+    .journey-detail .journey-stage__actions button {
+        flex-basis: 110px;
+    }
+
+}
+
+
+/* =================================
+   ACESSIBILIDADE - MOVIMENTO REDUZIDO
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .objective-card,
+    .objective-card__link,
+    .objective-card__actions button,
+    .journey-detail .journey-stage__actions button,
+    main section button {
+        transition: none;
+    }
+
+    .objective-card:hover,
+    main section button:hover,
+    main section button:active,
+    main section button:active:not(:disabled) {
+        transform: none;
+    }
+
+}

@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="NEXORA — Transforme intenção em realização. Organize seus projetos pessoais e acompanhe sua evolução.">
+
+    <title>NEXORA | Transforme intenção em realização</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Cabeçalho da aplicação -->
+    <header>
+
+        <a href="index.html" aria-label="NEXORA - Página inicial">
+            NEXORA
+        </a>
+
+        <!-- Navegação principal -->
+        <nav aria-label="Navegação principal">
+            <ul>
+                <li>
+                    <a href="index.html" aria-current="page">
+                        Visão geral
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <!-- Conteúdo principal -->
+    <main>
+
+        <div id="overview-view">
+
+        <!-- Apresentação da Visão Geral -->
+        <section aria-labelledby="titulo-principal">
+
+            <h1 id="titulo-principal">Suas jornadas</h1>
+
+            <p>
+                Transforme seus objetivos em etapas e avance
+                um passo de cada vez.
+            </p>
+
+            <section
+                class="welcome-panel"
+                aria-labelledby="welcome-greeting"
+            >
+                <h2
+                    class="welcome-panel__greeting"
+                    id="welcome-greeting"
+                    aria-live="polite"
+                ></h2>
+                <p
+                    class="welcome-panel__message"
+                    id="welcome-message"
+                ></p>
+                <button
+                    type="button"
+                    id="btn-personalizar-saudacao"
+                    aria-controls="form-preferencias"
+                    aria-expanded="false"
+                >
+                    Personalizar saudação
+                </button>
+
+                <form
+                    class="welcome-panel__form"
+                    id="form-preferencias"
+                    aria-labelledby="form-preferencias-title"
+                    hidden
+                >
+                    <h3 id="form-preferencias-title">
+                        Como você gostaria de ser chamado?
+                    </h3>
+                    <label for="preferencias-nome">Nome (opcional)</label>
+                    <input
+                        type="text"
+                        id="preferencias-nome"
+                        name="name"
+                        autocomplete="nickname"
+                    >
+                    <p class="welcome-panel__privacy">
+                        Seu nome fica salvo apenas neste navegador.
+                    </p>
+                    <div class="welcome-panel__actions">
+                        <button type="submit">Salvar</button>
+                        <button
+                            type="button"
+                            id="btn-agora-nao"
+                        >
+                            Agora não
+                        </button>
+                        <button
+                            type="button"
+                            id="btn-apagar-nome"
+                            hidden
+                        >
+                            Apagar nome
+                        </button>
+                        <button
+                            type="button"
+                            id="btn-cancelar-personalizacao"
+                            hidden
+                        >
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+
+                <p
+                    class="welcome-panel__feedback"
+                    id="feedback-preferencias"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></p>
+            </section>
+
+            <button
+                type="button"
+                id="btn-novo-objetivo"
+                aria-controls="formulario-objetivo"
+                aria-expanded="false"
+            >
+                Novo objetivo
+            </button>
+
+            <p
+                id="feedback-objetivo"
+                class="objective-feedback"
+                role="status"
+                aria-live="polite"
+                hidden
+            ></p>
+
+        </section>
+
+        <!-- Formulário de criação de objetivo -->
+<section
+    class="objective-form-section"
+    id="formulario-objetivo"
+    aria-labelledby="formulario-objetivo-titulo"
+    hidden
+>
+
+    <h2 id="formulario-objetivo-titulo">
+        Criar novo objetivo
+    </h2>
+
+    <form id="form-objetivo">
+
+        <div>
+            <label for="objetivo-titulo">
+                Qual é o seu objetivo?
+            </label>
+
+            <input
+                type="text"
+                id="objetivo-titulo"
+                name="titulo"
+                placeholder="Ex.: Aprender inglês"
+                required
+                maxlength="100"
+            >
+        </div>
+
+        <div>
+            <label for="objetivo-descricao">
+                Descrição (opcional)
+            </label>
+
+            <textarea
+                id="objetivo-descricao"
+                name="descricao"
+                placeholder="Descreva o que você deseja alcançar..."
+                rows="4"
+                maxlength="500"
+            ></textarea>
+        </div>
+
+        <button type="submit" id="btn-salvar-objetivo">
+            Salvar objetivo
+        </button>
+
+        <button type="button" id="btn-cancelar-objetivo">
+            Cancelar
+        </button>
+
+    </form>
+
+</section>
+
+
+
+        <!-- Estado vazio global -->
+        <section
+            class="overview-empty-state"
+            aria-labelledby="overview-empty-title"
+            data-overview-empty
+        >
+
+            <h2 id="overview-empty-title">
+                Nenhuma jornada ainda
+            </h2>
+
+            <p>
+                Crie um objetivo para organizar as etapas
+                e acompanhar seu progresso.
+            </p>
+
+        </section>
+
+        <!-- Objetivos em andamento -->
+        <section
+            class="objective-group objective-group--active"
+            aria-labelledby="active-objectives-title"
+            data-objective-group="active"
+            hidden
+        >
+
+            <h2 id="active-objectives-title">
+                Em andamento
+            </h2>
+
+            <p class="objective-group__empty" hidden>
+                Você não tem objetivos em andamento.
+            </p>
+
+            <ul
+                class="objective-list"
+                aria-labelledby="active-objectives-title"
+            >
+                <!-- Os cartões serão inseridos pelo JavaScript. -->
+            </ul>
+
+        </section>
+
+        <!-- Objetivos pausados -->
+        <section
+            class="objective-group objective-group--paused"
+            aria-labelledby="paused-objectives-title"
+            data-objective-group="paused"
+            hidden
+        >
+
+            <h2 id="paused-objectives-title">
+                Pausados
+            </h2>
+
+            <p class="objective-group__empty" hidden>
+                Você não tem objetivos pausados.
+            </p>
+
+            <ul
+                class="objective-list"
+                aria-labelledby="paused-objectives-title"
+            >
+                <!-- Os cartões serão inseridos pelo JavaScript. -->
+            </ul>
+
+        </section>
+
+        <!-- Objetivos concluídos -->
+        <section
+            class="objective-group objective-group--completed"
+            aria-labelledby="completed-objectives-title"
+            data-objective-group="completed"
+            hidden
+        >
+
+            <h2 id="completed-objectives-title">
+                Concluídos
+            </h2>
+
+            <p class="objective-group__empty" hidden>
+                Você não tem objetivos concluídos.
+            </p>
+
+            <ul
+                class="objective-list"
+                aria-labelledby="completed-objectives-title"
+            >
+                <!-- Os cartões serão inseridos pelo JavaScript. -->
+            </ul>
+
+        </section>
+
+        </div>
+
+        <!-- Detalhe da jornada selecionada -->
+        <section
+            id="journey-detail"
+            class="journey-detail"
+            aria-labelledby="journey-title"
+            hidden
+        >
+
+            <div class="journey-detail__header">
+                <button type="button" id="btn-voltar-visao-geral">
+                    Voltar para a Visão Geral
+                </button>
+
+                <h1 id="journey-title" tabindex="-1"></h1>
+
+                <p data-journey-description hidden></p>
+                <p class="journey-detail__status">
+                    Estado:
+                    <span data-journey-status></span>
+                </p>
+            </div>
+
+            <section
+                class="journey-next-action"
+                aria-labelledby="journey-next-action-title"
+            >
+                <h2 id="journey-next-action-title">Próxima ação</h2>
+
+                <p data-next-action-empty>
+                    Ainda não há uma próxima ação definida.
+                </p>
+
+                <div data-next-action-summary hidden>
+                    <p class="journey-next-action__text" data-next-action-text></p>
+                    <p class="journey-next-action__stage" data-next-action-stage></p>
+                    <div class="journey-next-action__controls">
+                        <button
+                            type="button"
+                            id="btn-editar-proxima-acao"
+                            aria-controls="formulario-proxima-acao"
+                            aria-expanded="false"
+                        >
+                            Editar próxima ação
+                        </button>
+                        <button type="button" id="btn-remover-proxima-acao">
+                            Remover próxima ação
+                        </button>
+                    </div>
+                </div>
+
+                <button
+                    type="button"
+                    id="btn-definir-proxima-acao"
+                    aria-controls="formulario-proxima-acao"
+                    aria-expanded="false"
+                >
+                    Definir próxima ação
+                </button>
+
+                <section
+                    class="journey-next-action-form"
+                    id="formulario-proxima-acao"
+                    aria-labelledby="formulario-proxima-acao-title"
+                    hidden
+                >
+                    <h3 id="formulario-proxima-acao-title">Criar próxima ação</h3>
+                    <form id="form-proxima-acao">
+                        <label for="proxima-acao-texto">
+                            Descrição da próxima ação
+                        </label>
+                        <input
+                            type="text"
+                            id="proxima-acao-texto"
+                            name="texto"
+                            required
+                        >
+
+                        <label for="proxima-acao-etapa">
+                            Etapa vinculada (opcional)
+                        </label>
+                        <select id="proxima-acao-etapa" name="stageId">
+                            <option value="">Sem etapa vinculada</option>
+                        </select>
+
+                        <div class="journey-next-action-form__controls">
+                            <button type="submit" id="btn-salvar-proxima-acao">
+                                Salvar próxima ação
+                            </button>
+                            <button type="button" id="btn-cancelar-proxima-acao">
+                                Cancelar
+                            </button>
+                        </div>
+                    </form>
+                </section>
+            </section>
+
+            <section
+                class="journey-stages"
+                aria-labelledby="journey-stages-title"
+            >
+                <h2 id="journey-stages-title">Etapas da jornada</h2>
+
+                <p class="journey-stages__current" data-current-stage hidden>
+                    Etapa atual:
+                    <span data-current-stage-title></span>
+                </p>
+
+                <p
+                    id="journey-feedback"
+                    class="journey-feedback"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></p>
+
+                <button
+                    type="button"
+                    id="btn-adicionar-etapa"
+                    aria-controls="formulario-etapa"
+                    aria-expanded="false"
+                >
+                    Adicionar etapa
+                </button>
+
+                <section
+                    class="journey-stage-form"
+                    id="formulario-etapa"
+                    aria-labelledby="formulario-etapa-titulo"
+                    hidden
+                >
+                    <h3 id="formulario-etapa-titulo">Criar etapa</h3>
+
+                    <form id="form-etapa">
+                        <label for="etapa-titulo">Título da etapa</label>
+                        <input
+                            type="text"
+                            id="etapa-titulo"
+                            name="titulo"
+                            required
+                        >
+
+                        <div class="journey-stage-form__actions">
+                            <button type="submit" id="btn-salvar-etapa">
+                                Salvar etapa
+                            </button>
+                            <button type="button" id="btn-cancelar-etapa">
+                                Cancelar
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <p class="journey-stages__empty" data-stages-empty hidden>
+                    Ainda não há etapas nesta jornada.
+                </p>
+
+                <ul
+                    id="journey-stage-list"
+                    class="journey-stage-list"
+                    aria-labelledby="journey-stages-title"
+                ></ul>
+
+                <section
+                    class="journey-stage-delete-resolution"
+                    id="journey-stage-delete-resolution"
+                    aria-labelledby="journey-stage-delete-resolution-title"
+                    hidden
+                >
+                    <h3
+                        id="journey-stage-delete-resolution-title"
+                        tabindex="-1"
+                    >
+                        Resolver próxima ação antes de excluir a etapa
+                    </h3>
+                    <p>
+                        A próxima ação está vinculada a esta etapa. Escolha
+                        outra etapa, remova explicitamente a próxima ação ou
+                        cancele a exclusão.
+                    </p>
+                    <label for="etapa-substituta-proxima-acao">
+                        Nova etapa da próxima ação
+                    </label>
+                    <select id="etapa-substituta-proxima-acao"></select>
+                    <div class="journey-stage-delete-resolution__controls">
+                        <button
+                            type="button"
+                            data-delete-resolution="reassign"
+                        >
+                            Reatribuir ação e excluir etapa
+                        </button>
+                        <button
+                            type="button"
+                            data-delete-resolution="remove-action"
+                        >
+                            Remover ação e excluir etapa
+                        </button>
+                        <button
+                            type="button"
+                            id="btn-cancelar-exclusao-etapa"
+                        >
+                            Cancelar
+                        </button>
+                    </div>
+                </section>
+            </section>
+
+            <section
+                class="journey-history"
+                aria-labelledby="journey-history-title"
+            >
+                <h2 id="journey-history-title">Histórico da jornada</h2>
+
+                <form id="form-historico-nota" class="journey-history__form">
+                    <label for="historico-nota-texto">
+                        Adicionar nota de progresso (opcional)
+                    </label>
+                    <p id="historico-nota-ajuda">
+                        As notas são opcionais e serão salvas neste objetivo.
+                    </p>
+                    <textarea
+                        id="historico-nota-texto"
+                        name="text"
+                        rows="4"
+                        aria-describedby="historico-nota-ajuda journey-feedback"
+                    ></textarea>
+                    <button type="submit">Adicionar nota</button>
+                </form>
+
+                <p class="journey-history__empty" data-history-empty>
+                    Ainda não há registros de progresso.
+                </p>
+                <ol
+                    id="journey-history-list"
+                    class="journey-history__list"
+                    aria-label="Registros da jornada, do mais recente ao mais antigo"
+                    hidden
+                ></ol>
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- Modelo reutilizável de cartão de objetivo -->
+    <template id="objective-card-template">
+
+        <li class="objective-list__item">
+
+            <article class="objective-card" data-objective-card>
+
+                <h3
+                    class="objective-card__title"
+                    data-field="title"
+                    tabindex="-1"
+                ></h3>
+
+                <p class="objective-card__status">
+                    Estado:
+                    <span data-field="status"></span>
+                </p>
+
+                <p
+                    class="objective-card__stage"
+                    data-optional="stage"
+                    hidden
+                >
+                    Etapa atual:
+                    <span data-field="stage"></span>
+                </p>
+
+                <p
+                    class="objective-card__next-action"
+                    data-optional="next-action"
+                    hidden
+                >
+                    Próxima ação:
+                    <span data-field="next-action"></span>
+                </p>
+
+                <a
+                    class="objective-card__link"
+                    data-objective-link
+                    href="#journey-detail"
+                >
+                    Abrir jornada
+                </a>
+
+                <div
+                    class="objective-card__actions"
+                    role="group"
+                    aria-label="Ações do objetivo"
+                >
+                    <button
+                        type="button"
+                        data-objective-action="edit"
+                        aria-label="Editar objetivo"
+                    >
+                        Editar
+                    </button>
+                    <button
+                        type="button"
+                        data-objective-action="pause"
+                        aria-label="Pausar objetivo"
+                    >
+                        Pausar
+                    </button>
+                    <button
+                        type="button"
+                        data-objective-action="resume"
+                        aria-label="Retomar objetivo"
+                    >
+                        Retomar
+                    </button>
+                    <button
+                        type="button"
+                        data-objective-action="complete"
+                        aria-label="Concluir objetivo"
+                    >
+                        Concluir
+                    </button>
+                    <button
+                        type="button"
+                        data-objective-action="reopen"
+                        aria-label="Reabrir objetivo"
+                    >
+                        Reabrir
+                    </button>
+                    <button
+                        type="button"
+                        data-objective-action="delete"
+                        aria-label="Excluir objetivo"
+                    >
+                        Excluir
+                    </button>
+                </div>
+
+            </article>
+
+        </li>
+
+    </template>
+
+    <!-- Modelo reutilizável de etapa da jornada -->
+    <template id="journey-stage-template">
+        <li class="journey-stage-list__item" data-stage-item>
+            <article class="journey-stage">
+                <h3 class="journey-stage__title" data-stage-title tabindex="-1"></h3>
+                <p class="journey-stage__status" data-stage-status></p>
+                <div
+                    class="journey-stage__actions"
+                    role="group"
+                    aria-label="Ações da etapa"
+                >
+                    <button type="button" data-stage-action="edit">Editar</button>
+                    <button type="button" data-stage-action="move-up">Mover para cima</button>
+                    <button type="button" data-stage-action="move-down">Mover para baixo</button>
+                    <button type="button" data-stage-action="complete">Concluir</button>
+                    <button type="button" data-stage-action="reopen">Reabrir</button>
+                    <button type="button" data-stage-action="delete">Excluir</button>
+                </div>
+            </article>
+        </li>
+    </template>
+
+      <!-- Arquivo JavaScript principal -->
+    <script src="js/app.js" defer></script>
+
+</body>
+
+</html>
